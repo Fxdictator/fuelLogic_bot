@@ -33,7 +33,12 @@ CAR_PARITY = {
 user_data = {}
 
 # --- 3. Database Setup ---
-conn = sqlite3.connect('fuel_tracker.db', check_same_thread=False)
+# --- 3. Database Setup ---
+data_dir = os.getenv("DATA_DIR", "/app/data")
+os.makedirs(data_dir, exist_ok=True)
+db_path = os.path.join(data_dir, "fuel_tracker.db")
+
+conn = sqlite3.connect(db_path, check_same_thread=False)
 cursor = conn.cursor()
 cursor.execute('''CREATE TABLE IF NOT EXISTS records
                   (id INTEGER PRIMARY KEY AUTOINCREMENT,
